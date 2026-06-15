@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NovaMind AI — Free AI via Poe.com</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#0a0f1e;color:#e2e8f0;min-height:100vh}
+header{background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 30%,#581c87 60%,#9333ea 100%);padding:3.5rem 2rem 2.5rem;text-align:center;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.04) 0%,transparent 70%);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+header h1{font-size:2.8rem;font-weight:900;letter-spacing:-2px;margin-bottom:.4rem}
+header h1 span{background:linear-gradient(90deg,#c084fc,#e879f9,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+header p{font-size:1.1rem;opacity:.9;max-width:600px;margin:0 auto .4rem}
+.badge{display:inline-block;padding:.25rem .7rem;background:#ffffff15;border:1px solid #ffffff25;border-radius:20px;font-size:.78rem;margin:.15rem}
+.badge.green{border-color:#22c55e40;color:#4ade80}
+.badge.blue{border-color:#3b82f640;color:#60a5fa}
+.badge.purple{border-color:#a78bfa40;color:#c084fc}
+.badge.pink{border-color:#f472b640;color:#f9a8d4}
+.key-box{margin:1.2rem auto;max-width:620px;background:#ffffff0d;border:1px solid #ffffff18;border-radius:14px;padding:1.3rem;text-align:left;backdrop-filter:blur(10px)}
+.key-box label{display:block;font-size:.72rem;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;margin-bottom:.2rem}
+.key-box code{display:block;background:#00000035;padding:.5rem .7rem;border-radius:7px;font-size:.82rem;word-break:break-all;color:#c084fc;font-family:'Fira Code',monospace}
+.key-box .copy-btn{margin-top:.5rem;padding:.35rem .9rem;background:#7c3aed;color:#fff;border:none;border-radius:7px;cursor:pointer;font-size:.78rem;transition:all .2s}
+.key-box .copy-btn:hover{background:#8b5cf6;transform:translateY(-1px)}
+main{max-width:1200px;margin:0 auto;padding:1.5rem 1rem 2rem}
+.stats-bar{display:flex;justify-content:center;gap:1.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.stat{text-align:center;padding:.8rem 1.2rem;background:#111827;border:1px solid #1e293b;border-radius:10px;min-width:100px}
+.stat .num{font-size:1.6rem;font-weight:800;background:linear-gradient(135deg,#c084fc,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat .label{font-size:.7rem;color:#64748b;text-transform:uppercase;letter-spacing:1px;margin-top:.1rem}
+.tabs{display:flex;justify-content:center;gap:.5rem;margin-bottom:1.5rem}
+.tab{padding:.5rem 1.2rem;border:1px solid #1e293b;background:#111827;color:#94a3b8;border-radius:8px;cursor:pointer;font-size:.85rem;transition:all .2s}
+.tab:hover{border-color:#7c3aed50;color:#e2e8f0}
+.tab.active{background:#7c3aed20;border-color:#7c3aed;color:#e2e8f0}
+.search-box{max-width:480px;margin:0 auto 1.5rem}
+.search-box input{width:100%;padding:.7rem 1rem;border-radius:10px;border:1px solid #1e293b;background:#111827;color:#e2e8f0;font-size:.95rem;outline:none;transition:border-color .2s}
+.search-box input:focus{border-color:#7c3aed}
+.section-title{font-size:.9rem;color:#64748b;text-transform:uppercase;letter-spacing:2px;margin-bottom:.8rem;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.8rem;margin-bottom:2rem}
+.card{background:#111827;border:1px solid #1e293b;border-radius:12px;padding:1rem;transition:all .2s;cursor:default}
+.card:hover{border-color:#7c3aed40;transform:translateY(-2px);box-shadow:0 6px 20px rgba(124,58,237,.12)}
+.card .model-id{font-family:'Fira Code',monospace;font-size:.78rem;color:#c084fc;margin-bottom:.4rem;word-break:break-all;cursor:pointer}
+.card .model-id:hover{color:#e9d5ff}
+.card .model-name{font-size:.9rem;font-weight:600;margin-bottom:.4rem}
+.card .model-info{display:flex;gap:.4rem;flex-wrap:wrap}
+.card .tag{padding:.15rem .45rem;border-radius:5px;font-size:.65rem;font-weight:600;text-transform:uppercase}
+.tag.ctx{background:#1e1b4b25;color:#a78bfa;border:1px solid #1e1b4b40}
+.tag.free{background:#22c55e10;color:#4ade80;border:1px solid #22c55e25}
+.tag.text{background:#3b82f610;color:#60a5fa;border:1px solid #3b82f625}
+.tag.image{background:#f472b610;color:#f9a8d4;border:1px solid #f472b625}
+.tag.video{background:#fbbf2410;color:#fbbf24;border:1px solid #fbbf2425}
+.how-to{max-width:700px;margin:2rem auto;background:#111827;border:1px solid #1e293b;border-radius:14px;padding:1.5rem}
+.how-to h3{font-size:1.1rem;margin-bottom:.8rem;color:#e2e8f0}
+.how-to pre{background:#00000050;padding:.8rem;border-radius:8px;overflow-x:auto;font-size:.78rem;line-height:1.5;color:#a5f3fc}
+.how-to pre .comment{color:#64748b}
+.how-to pre .key{color:#c084fc}
+.how-to pre .string{color:#4ade80}
+.how-to pre .url{color:#60a5fa}
+.token-section{max-width:700px;margin:2rem auto;background:#111827;border:1px solid #1e293b;border-radius:14px;padding:1.5rem}
+.token-section h3{font-size:1.1rem;margin-bottom:.6rem;color:#e2e8f0}
+.token-section p{font-size:.85rem;color:#94a3b8;margin-bottom:.8rem;line-height:1.5}
+.token-section ol{padding-left:1.2rem;color:#cbd5e1;font-size:.85rem;line-height:1.8}
+.token-section code{background:#00000040;padding:.15rem .4rem;border-radius:4px;font-size:.8rem;color:#fbbf24}
+footer{text-align:center;padding:1.5rem 1rem;color:#475569;font-size:.8rem}
+footer a{color:#7c3aed;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.toast{position:fixed;bottom:1.2rem;right:1.2rem;background:#7c3aed;color:#fff;padding:.5rem .9rem;border-radius:8px;font-size:.82rem;opacity:0;transition:opacity .25s;pointer-events:none;z-index:999}
+.toast.show{opacity:1}
+.poe-badge{display:inline-block;padding:.2rem .6rem;background:#9333ea20;border:1px solid #9333ea40;border-radius:12px;font-size:.7rem;color:#c084fc;margin-left:.3rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Nova<span>Mind</span> AI</h1>
+  <p>Free AI via Poe.com — Text + Image + Video</p>
+  <p style="font-size:.85rem;opacity:.7">30+ Models • GPT-4o, Claude, Gemini, DALL-E 3, SORA & more</p>
+  <div style="margin-top:.8rem">
+    <span class="badge green">OpenAI Compatible</span>
+    <span class="badge blue">OpenRouter Format</span>
+    <span class="badge purple">Text Chat</span>
+    <span class="badge pink">Image Gen</span>
+    <span class="badge pink">Video Gen</span>
+    <span class="badge purple">Poe.com <span class="poe-badge">ONLY</span></span>
+  </div>
+</header>
+<main>
+  <div class="key-box">
+    <label>Base URL</label>
+    <code id="base-url">loading...</code>
+    <label style="margin-top:.6rem">API Key</label>
+    <code id="api-key">free-router-key</code>
+    <button class="copy-btn" onclick="copyKey()">Copy API Key</button>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><div class="num" id="s-models">-</div><div class="label">Models</div></div>
+    <div class="stat"><div class="num" id="s-requests">-</div><div class="label">Requests</div></div>
+    <div class="stat"><div class="num" id="s-uptime">-</div><div class="label">Uptime</div></div>
+    <div class="stat"><div class="num" id="s-poe">-</div><div class="label">Poe</div></div>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="filterType('all',this)">All</div>
+    <div class="tab" onclick="filterType('text',this)">Text</div>
+    <div class="tab" onclick="filterType('image',this)">Image</div>
+    <div class="tab" onclick="filterType('video',this)">Video</div>
+  </div>
+  <div class="search-box">
+    <input type="text" id="q" placeholder="Search models..." oninput="filterSearch()">
+  </div>
+  <div class="section-title">Available Models <span class="poe-badge">ALL VIA POE</span></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="how-to">
+    <h3>Quick Start</h3>
+    <pre><span class="comment"># Python (OpenAI SDK)</span>
+<span class="key">from</span> openai <span class="key">import</span> OpenAI
+client = OpenAI(
+    base_url=<span class="url" id="howto-url">...</span>,
+    api_key=<span class="string">"free-router-key"</span>
+)
+<span class="comment"># Text chat</span>
+response = client.chat.completions.create(
+    model=<span class="string">"openai/gpt-4o"</span>,
+    messages=[{<span class="string">"role"</span>:<span class="string">"user"</span>,<span class="string">"content"</span>:<span class="string">"Hello!"</span>}]
+)
+
+<span class="comment"># cURL</span>
+curl <span class="url" id="howto-url2">...</span>/chat/completions \
+  -H <span class="string">"Content-Type: application/json"</span> \
+  -d <span class="string">'{"model":"openai/gpt-4o","messages":[{"role":"user","content":"Hi"}]}'</span>
+
+<span class="comment"># Image generation</span>
+curl -X POST <span class="url" id="howto-url3">...</span>/images/generations \
+  -d <span class="string">'{"prompt":"cute cat in space","model":"openai/dall-e-3"}'</span>
+
+<span class="comment"># Video generation</span>
+curl -X POST <span class="url" id="howto-url4">...</span>/video/generations \
+  -d <span class="string">'{"prompt":"sunset ocean","model":"openai/sora"}'</span></pre>
+  </div>
+
+  <div class="token-section">
+    <h3>How to Get Poe Token (Required)</h3>
+    <p>This service uses Poe.com as its ONLY AI source. You need a Poe.com session token to make it work.</p>
+    <ol>
+      <li>Go to <a href="https://poe.com" target="_blank" style="color:#c084fc">poe.com</a> and login (free account)</li>
+      <li>Open browser DevTools (press <code>F12</code>)</li>
+      <li>Go to <code>Application</code> tab → <code>Cookies</code> → <code>https://poe.com</code></li>
+      <li>Find the cookie named <code>p_b</code> — copy its entire value</li>
+      <li>Set it as environment variable on Render: <code>POE_TOKEN=your_p_b_value</code></li>
+      <li>Or update live via API: <code>POST /api/v1/update-token</code> with <code>{"admin_key":"admin-secret","poe_token":"..."}</code></li>
+    </ol>
+    <p style="margin-top:.8rem;color:#fbbf24;font-size:.8rem">Note: Poe tokens expire. If the API stops working, get a fresh p_b cookie and update it.</p>
+  </div>
+</main>
+<footer>
+  <p>NovaMind AI — Free AI via Poe.com</p>
+  <p style="margin-top:.4rem"><a href="/api/v1/stats">Stats</a> &bull; <a href="/health">Health</a> &bull; <a href="/api/v1/models">Models API</a></p>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+const BASE=window.location.origin,API=BASE+"/api/v1",KEY="free-router-key";
+document.getElementById("base-url").textContent=API;
+document.getElementById("api-key").textContent=KEY;
+["howto-url","howto-url2","howto-url3","howto-url4"].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=API});
+function copyKey(){copyText(KEY)}
+function copyText(t){navigator.clipboard.writeText(t).then(()=>showToast("Copied!")).catch(()=>showToast("Failed"))}
+function showToast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1500)}
+let allModels=[];let currentType="all";
+async function loadModels(){
+  try{
+    const r=await fetch("/api/v1/models"),d=await r.json();
+    allModels=d.data||[];
+    document.getElementById("s-models").textContent=allModels.length;
+    renderModels();
+  }catch(e){document.getElementById("grid").innerHTML='<p style="color:#ef4444;text-align:center;grid-column:1/-1">Failed to load models</p>'}
+}
+function renderModels(){
+  const q=document.getElementById("q").value.toLowerCase();
+  const f=allModels.filter(m=>{
+    const mod=m.architecture?.output_modalities?.[0]||"text";
+    return(currentType==="all"||mod===currentType)&&(!q||m.id.toLowerCase().includes(q)||m.name.toLowerCase().includes(q));
+  });
+  document.getElementById("grid").innerHTML=f.map(m=>{
+    const ctx=m.context_length>=1000000?(m.context_length/1000000)+"M":(m.context_length/1000)+"K";
+    const mod=m.architecture?.output_modalities?.[0]||"text";
+    return`<div class="card"><div class="model-id" onclick="copyText('${m.id}')">${m.id}</div><div class="model-name">${m.name}</div><div class="model-info"><span class="tag ctx">${ctx} ctx</span><span class="tag ${mod}">${mod.toUpperCase()}</span><span class="tag free">FREE</span></div></div>`;
+  }).join("");
+}
+function filterType(t,el){currentType=t;document.querySelectorAll(".tab").forEach(e=>e.classList.remove("active"));el.classList.add("active");renderModels()}
+function filterSearch(){renderModels()}
+async function loadStats(){
+  try{
+    const r=await fetch("/api/v1/stats"),s=await r.json();
+    document.getElementById("s-requests").textContent=s.total_requests||0;
+    const h=Math.floor(s.uptime_seconds/3600);
+    document.getElementById("s-uptime").textContent=h>0?h+"h":Math.floor(s.uptime_seconds/60)+"m";
+    document.getElementById("s-poe").textContent=s.poe_connected?"ON":"OFF";
+  }catch(e){}
+}
+loadModels();loadStats();setInterval(loadStats,30000);
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: novamind-ai
+    runtime: docker
+    plan: free
+    dockerContext: .
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: PROXY_KEY
+        value: free-router-key
+      - key: ADMIN_KEY
+        value: admin-secret
+      - key: APP_NAME
+        value: NovaMind AI
+      # ─── REQUIRED: Poe.com session token ───
+      # Get it from browser cookies: F12 → Application → Cookies → p_b
+      # Paste the p_b cookie value below
+      - key: POE_TOKEN
+        sync: false
+    healthCheckPath: /health
